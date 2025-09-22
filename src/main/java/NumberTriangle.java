@@ -90,7 +90,15 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
+        if (path == "") {
+            return this.getRoot();
+        } else {
+            if (path.charAt(0) == 'l') {
+                return this.left.retrieve(path.substring(1));
+            } else if (path.charAt(0) == 'r') {
+                return this.right.retrieve(path.substring(1));
+            }
+        }
         return -1;
     }
 
@@ -112,8 +120,8 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        ArrayList<ArrayList<Integer>> myList = new ArrayList<>();
-        ArrayList<Integer> list = new ArrayList<>();
+        List<List<NumberTriangle>> rows = new ArrayList<>();
+
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
         NumberTriangle top = null;
@@ -121,20 +129,36 @@ public class NumberTriangle {
         String line = br.readLine();
         while (line != null) {
 
+
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
+            String[] parts = line.trim().split(" ");
+            ArrayList<NumberTriangle> currRow = new ArrayList<>();
 
-            String[] parts = line.split(" ");
-            for (String part : parts) {
-                list.add(Integer.parseInt(part));
+            for (part : parts) {
+                int value = Integer.parseInt(part);
+                currRow.add(new NumberTriangle(value));
             }
 
-            myList.add(list);
+            rows.add(currRow);
 
             //read the next line
             line = br.readLine();
         }
         br.close();
+
+        for (int i = 0; i < rows.size() - 1; i++) {
+            ArrayList<NumberTriangle> currentRow = rows.get(i);
+            ArrayList<NumberTriangle> nextRow = rows.get(i + 1);
+            for (int j = 0; j < rows[i].size(); j++) {
+                NumberTriangle currentNode = currentRow.get(j);
+                // Each node points to two nodes in the next row
+                currentNode.setLeft(nextRow.get(j));
+                currentNode.setRight(nextRow.get(j + 1));
+            }
+        }
+        top = rows.get(0).get(0);
+
         return top;
     }
 
