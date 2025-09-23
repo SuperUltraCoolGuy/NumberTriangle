@@ -1,6 +1,6 @@
-import java.awt.*;
-import java.io.*;
 import java.util.ArrayList;
+import java.util.List;
+import java.io.*;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -90,7 +90,7 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        if (path == "") {
+        if (path.isEmpty()) {
             return this.getRoot();
         } else {
             if (path.charAt(0) == 'l') {
@@ -135,7 +135,7 @@ public class NumberTriangle {
             String[] parts = line.trim().split(" ");
             ArrayList<NumberTriangle> currRow = new ArrayList<>();
 
-            for (part : parts) {
+            for (String part : parts) {
                 int value = Integer.parseInt(part);
                 currRow.add(new NumberTriangle(value));
             }
@@ -148,9 +148,9 @@ public class NumberTriangle {
         br.close();
 
         for (int i = 0; i < rows.size() - 1; i++) {
-            ArrayList<NumberTriangle> currentRow = rows.get(i);
-            ArrayList<NumberTriangle> nextRow = rows.get(i + 1);
-            for (int j = 0; j < rows[i].size(); j++) {
+            List<NumberTriangle> currentRow = rows.get(i);
+            List<NumberTriangle> nextRow = rows.get(i + 1);
+            for (int j = 0; j < currentRow.size(); j++) {
                 NumberTriangle currentNode = currentRow.get(j);
                 // Each node points to two nodes in the next row
                 currentNode.setLeft(nextRow.get(j));
